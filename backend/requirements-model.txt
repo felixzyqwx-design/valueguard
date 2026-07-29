@@ -1,5 +1,5 @@
 -r requirements.txt
 openai>=1.60,<3
-transformers>=4.48,<6
+transformers>=5.14.1,<6
 torch>=2.5,<3
 
