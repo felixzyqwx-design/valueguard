@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      VALUEGUARD_DETECTOR_MODE: ${VALUEGUARD_DETECTOR_MODE:-demo}
+      VALUEGUARD_OUTPUT_ROOT: /app/outputs
+      VALUEGUARD_DATABASE_PATH: /app/state/valueguard.db
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-v4-flash}
+    volumes:
+      - ./outputs:/app/outputs
+      - ./state:/app/state
+      - ./models:/app/models:ro
+      - ./data:/app/data:ro
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
